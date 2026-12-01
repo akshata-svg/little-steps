@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple contact form for practicing HTML form validation in the Little Steps baby care project.">
+  <title>Ask a Question | Little Steps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="BABYCARE.HTML">Home</a><a href="milestones.html">Milestones</a><a href="growth.html">Growth &amp; care trackers</a><a href="bedtime.html">Bedtime</a><a href="checklists.html">Care checklists</a><a href="feeding-sleep.html">Feeding &amp; sleep</a><a class="active" aria-current="page" href="contact.html">Ask a question</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page-main">
+    <section class="page-hero page-hero-peach">
+      <p class="eyebrow">A space to reflect</p>
+      <h1>What would you like to know?</h1>
+      <p>Use this form to practice writing down a question for your baby's healthcare professional. This demonstration does not send or store your message.</p>
+      <div class="page-hero-decoration" aria-hidden="true">✧</div>
+    </section>
+    <section class="content-section contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow">Before you begin</p><h2>Your baby's care team is here to help.</h2>
+        <p>This sample form runs in your browser only. It is not monitored, does not contact a clinic, and should not be used for emergencies or private medical information.</p>
+        <div class="notice-box notice-compact"><span class="notice-symbol" aria-hidden="true">!</span><p>If your baby may be in immediate danger, contact your local emergency service. For health concerns, contact a qualified healthcare professional.</p></div>
+      </div>
+      <form class="question-form" id="question-form" novalidate>
+        <div class="form-row">
+          <label for="parent-name">Your name <span aria-hidden="true">*</span></label>
+          <input id="parent-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error">
+          <small class="field-error" id="name-error"></small>
+        </div>
+        <div class="form-row">
+          <label for="email">Email address <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <small class="field-error" id="email-error"></small>
+        </div>
+        <div class="form-row">
+          <label for="topic">What is your question about?</label>
+          <select id="topic" name="topic"><option value="">Choose a topic</option><option>Development</option><option>Everyday care</option><option>Feeding</option><option>Sleep</option><option>Other</option></select>
+        </div>
+        <div class="form-row">
+          <label for="message">Your question <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" aria-describedby="message-count message-error" placeholder="Write at least 10 characters..."></textarea>
+          <div class="form-meta"><small class="field-error" id="message-error"></small><small id="message-count" aria-live="polite">0 / 500</small></div>
+        </div>
+        <button class="button button-primary" type="submit">Check my question <span aria-hidden="true">→</span></button>
+        <p class="form-result" id="form-result" role="status" aria-live="polite"></p>
+        <p class="form-footnote">* Required fields. No information is sent to a server.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a><p>Made with care for learning and everyday reassurance.</p><p class="footer-disclaimer">Educational information only. For medical advice, contact your child's healthcare professional.</p></div></footer>
+</body>
+</html>

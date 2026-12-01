@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse common developmental milestones and supportive play ideas by age.">
+  <title>Milestones | Little Steps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="BABYCARE.HTML">Home</a><a class="active" aria-current="page" href="milestones.html">Milestones</a><a href="growth.html">Growth &amp; care trackers</a><a href="bedtime.html">Bedtime</a><a href="checklists.html">Care checklists</a><a href="feeding-sleep.html">Feeding &amp; sleep</a><a href="contact.html">Ask a question</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page-main">
+    <section class="page-hero page-hero-peach">
+      <p class="eyebrow">Curiosity, connection, growth</p>
+      <h1>Milestones, at your baby's pace.</h1>
+      <p>Every child develops in their own way. These examples are a helpful conversation starter—not a test or a deadline.</p>
+      <div class="page-hero-decoration" aria-hidden="true">✿</div>
+    </section>
+    <section class="content-section">
+      <div class="section-heading align-left">
+        <p class="eyebrow">A few things you may notice</p><h2>Explore by age range</h2>
+        <p>Choose an age range to focus the table. Milestones describe skills many children show around an age; some will show them earlier or later.</p>
+      </div>
+      <div class="filter-row">
+        <label for="age-filter">Show age range</label>
+        <select id="age-filter">
+          <option value="all">All age ranges</option><option value="0-3">0–3 months</option><option value="4-6">4–6 months</option><option value="7-9">7–9 months</option><option value="10-12">10–12 months</option>
+        </select>
+        <span id="milestone-count" class="filter-count" aria-live="polite">Showing all milestones</span>
+      </div>
+      <div class="table-wrap">
+        <table class="milestone-table">
+          <caption>Examples of developmental skills and ways to support your baby</caption>
+          <thead><tr><th scope="col">Age range</th><th scope="col">You may notice</th><th scope="col">Try together</th></tr></thead>
+          <tbody id="milestone-list">
+            <tr data-age="0-3"><th scope="row">0–3 months</th><td>Looks at faces, reacts to loud sounds, and begins to make sounds besides crying.</td><td>Talk face-to-face, sing softly, and give supervised tummy time while baby is awake.</td></tr>
+            <tr data-age="0-3"><th scope="row">0–3 months</th><td>May briefly lift their head during tummy time and follow a moving object with their eyes.</td><td>Place a safe, high-contrast toy nearby and follow baby's cues for breaks.</td></tr>
+            <tr data-age="4-6"><th scope="row">4–6 months</th><td>Reaches for nearby objects, brings hands to mouth, and responds to familiar voices.</td><td>Offer safe objects to explore and take turns making sounds during play.</td></tr>
+            <tr data-age="4-6"><th scope="row">4–6 months</th><td>May roll from tummy to back and show interest in looking at themselves.</td><td>Play on a clear floor space and share a baby-safe mirror together.</td></tr>
+            <tr data-age="7-9"><th scope="row">7–9 months</th><td>Sits with less support, babbles repeated sounds, and looks for a dropped object.</td><td>Play peekaboo, name familiar things, and keep small objects out of reach.</td></tr>
+            <tr data-age="7-9"><th scope="row">7–9 months</th><td>May move objects between hands and show different reactions to familiar people.</td><td>Offer large, safe toys to pass back and forth and respond warmly to sounds.</td></tr>
+            <tr data-age="10-12"><th scope="row">10–12 months</th><td>Uses gestures such as waving, responds to their name, and explores objects in different ways.</td><td>Read simple picture books and describe the things baby points to or notices.</td></tr>
+            <tr data-age="10-12"><th scope="row">10–12 months</th><td>May pull to stand while holding a stable surface and use a thumb and finger to pick things up.</td><td>Make a safe floor space for movement and keep choking hazards away.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">This is a general learning guide, not a screening tool. If you have concerns about development, talk with your child's healthcare professional. <a href="milestones.xml">Open the structured XML milestone data</a>.</p>
+    </section>
+    <section class="callout callout-lilac"><span aria-hidden="true">♡</span><div><h2>Wondering about a skill?</h2><p>Write down what you notice and when. Your observations can help start a useful conversation with your child's care team.</p></div><a class="button button-primary" href="contact.html">Get support</a></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a><p>Made with care for learning and everyday reassurance.</p><p class="footer-disclaimer">Educational information only. For medical advice, contact your child's healthcare professional.</p></div></footer>
+</body>
+</html>

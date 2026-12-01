@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, saveable daily baby care checklist for feeding, comfort, safety and connection.">
+  <title>Care Checklists | Little Steps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="BABYCARE.HTML">Home</a><a href="milestones.html">Milestones</a><a href="growth.html">Growth &amp; care trackers</a><a href="bedtime.html">Bedtime</a><a class="active" aria-current="page" href="checklists.html">Care checklists</a><a href="feeding-sleep.html">Feeding &amp; sleep</a><a href="contact.html">Ask a question</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page-main">
+    <section class="page-hero page-hero-sage">
+      <p class="eyebrow">A softer kind of to-do list</p>
+      <h1>Little things, one at a time.</h1>
+      <p>Use this flexible checklist as a reminder—not a measure of how you're doing. Your checked items are saved on this device.</p>
+      <div class="page-hero-decoration" aria-hidden="true">♡</div>
+    </section>
+    <section class="content-section checklist-section">
+      <div class="checklist-top">
+        <div><p class="eyebrow">Today's gentle routine</p><h2>Care that fits your day</h2></div>
+        <button class="button button-quiet reset-button" id="reset-checklist" type="button">Clear checks</button>
+      </div>
+      <div class="progress-card">
+        <div class="progress-label"><span>Today's progress</span><span id="check-progress" aria-live="polite">0 of 8 complete</span></div>
+        <progress id="check-progress-bar" value="0" max="8">0%</progress>
+      </div>
+      <div class="checklist-grid">
+        <fieldset class="check-group">
+          <legend><span aria-hidden="true">☼</span> Comfort &amp; care</legend>
+          <label class="check-item"><input type="checkbox" data-check="1"><span><strong>Offer feeds responsively</strong><small>Notice baby's hunger and fullness cues.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="2"><span><strong>Check diaper and clothing comfort</strong><small>Keep baby clean, dry and dressed for the room.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="3"><span><strong>Take a moment to connect</strong><small>Talk, cuddle, sing or simply be together.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="4"><span><strong>Make time for supervised floor play</strong><small>Follow baby's energy and comfort.</small></span></label>
+        </fieldset>
+        <fieldset class="check-group">
+          <legend><span aria-hidden="true">✧</span> Safe &amp; supported</legend>
+          <label class="check-item"><input type="checkbox" data-check="5"><span><strong>Prepare a safe sleep space</strong><small>Place baby on their back in a clear sleep space.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="6"><span><strong>Wash hands before care routines</strong><small>Especially before feeding or handling expressed milk.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="7"><span><strong>Take a caregiver pause</strong><small>Drink water, eat something or ask for help.</small></span></label>
+          <label class="check-item"><input type="checkbox" data-check="8"><span><strong>Note questions for your care team</strong><small>There is no wrong question to bring up.</small></span></label>
+        </fieldset>
+      </div>
+      <p class="source-note">Routines vary with age, health and family needs. Follow advice from your healthcare professional and local public-health guidance.</p>
+    </section>
+    <section class="callout callout-peach"><span aria-hidden="true">✿</span><div><h2>Some days are for the basics.</h2><p>Feeding, comfort, safe sleep and connection are plenty. You can clear the checklist and begin again whenever you like.</p></div><a class="text-link" href="feeding-sleep.html">Explore care basics <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a><p>Made with care for learning and everyday reassurance.</p><p class="footer-disclaimer">Educational information only. For medical advice, contact your child's healthcare professional.</p></div></footer>
+</body>
+</html>

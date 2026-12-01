@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A cozy collection of original bedtime stories, songs and rhymes for sharing together.">
+  <title>Bedtime Stories, Songs &amp; Rhymes | Little Steps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="BABYCARE.HTML">Home</a><a href="milestones.html">Milestones</a><a href="growth.html">Growth &amp; care trackers</a><a href="bedtime.html" class="active" aria-current="page">Bedtime</a><a href="checklists.html">Care checklists</a><a href="feeding-sleep.html">Feeding &amp; sleep</a><a href="contact.html">Ask a question</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page-main bedtime-page">
+    <section class="page-hero page-hero-lilac">
+      <p class="eyebrow">A little calm before goodnight</p>
+      <h1>Stories, songs &amp; sleepy rhymes.</h1>
+      <p>Take a quiet moment together with this collection of original, gentle words for winding down.</p>
+      <div class="page-hero-decoration" aria-hidden="true">☾</div>
+    </section>
+    <section class="content-section bedtime-content" aria-labelledby="bedtime-library-title">
+      <div class="bedtime-heading">
+        <div><p class="eyebrow">Read, hum, repeat</p><h2 id="bedtime-library-title">Choose a cozy moment</h2><p>Share these words in your own voice, at your own pace.</p></div>
+        <label class="bedtime-filter" for="bedtime-filter">Show
+          <select id="bedtime-filter"><option value="all">Everything</option><option value="story">Stories</option><option value="song">Songs</option><option value="rhyme">Rhymes</option></select>
+        </label>
+      </div>
+      <div class="bedtime-grid" id="bedtime-grid">
+        <article class="bedtime-card bedtime-story" data-kind="story">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Little story</span><span class="bedtime-ornament" aria-hidden="true">✦</span></div>
+          <h3>The Moon's Small Lantern</h3>
+          <div class="bedtime-words" id="bedtime-text-1">
+            <p>At the edge of a quiet garden, a firefly called Fia found a tiny lantern made from a curled leaf. It glowed just enough to show a sleepy beetle the way home.</p>
+            <p>“You can keep it,” said the beetle. “I know this path by heart.” Fia hung the lantern on a low branch, where its soft light welcomed every little wanderer.</p>
+            <p>When morning came, the lantern was only a leaf again. Fia smiled. The kind thing had already found its way into the night.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-1">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="bedtime-card bedtime-song" data-kind="song">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Soft song</span><span class="bedtime-ornament" aria-hidden="true">♫</span></div>
+          <h3>Little Star, Rest Easy</h3>
+          <div class="bedtime-words" id="bedtime-text-2">
+            <p>Little star, rest easy,<br>night is soft and slow.<br>Close your bright eyes gently,<br>dreams can come and go.</p>
+            <p>Little star, rest easy,<br>morning waits nearby.<br>Safe and warm together,<br>under quiet sky.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-2">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="bedtime-card bedtime-rhyme" data-kind="rhyme">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Tiny rhyme</span><span class="bedtime-ornament" aria-hidden="true">♡</span></div>
+          <h3>Blanket Boat</h3>
+          <div class="bedtime-words" id="bedtime-text-3">
+            <p>Blanket boat upon the bed,<br>pillow cloud beneath your head.<br>Drift along the sleepy shore,<br>day is done; there's nothing more.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-3">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="bedtime-card bedtime-story" data-kind="story">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Little story</span><span class="bedtime-ornament" aria-hidden="true">☾</span></div>
+          <h3>The Sleepy Little Cloud</h3>
+          <div class="bedtime-words" id="bedtime-text-4">
+            <p>A small cloud spent the day making shade for a garden. As evening settled in, it drifted above the hill and listened to the crickets' gentle chorus.</p>
+            <p>“You worked hard today,” whispered the breeze. The cloud tucked its edges close and watched the first stars appear.</p>
+            <p>By the time the moon rose, the little cloud was dreaming of a bright new morning.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-4">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="bedtime-card bedtime-song" data-kind="song">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Soft song</span><span class="bedtime-ornament" aria-hidden="true">♫</span></div>
+          <h3>Rocking Through the Evening</h3>
+          <div class="bedtime-words" id="bedtime-text-5">
+            <p>Rocking through the evening,<br>easy as can be.<br>One slow breath together,<br>you right here with me.</p>
+            <p>Stars are softly shining,<br>lamplight warm and low.<br>Rest your little head now,<br>dreams will gently grow.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-5">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="bedtime-card bedtime-rhyme" data-kind="rhyme">
+          <div class="bedtime-card-top"><span class="bedtime-kind">Tiny rhyme</span><span class="bedtime-ornament" aria-hidden="true">✧</span></div>
+          <h3>Goodnight, Little Room</h3>
+          <div class="bedtime-words" id="bedtime-text-6">
+            <p>Goodnight, little window,<br>goodnight, little chair.<br>Goodnight, dear moonlight,<br>soft everywhere.</p>
+          </div>
+          <button class="button button-quiet read-aloud" type="button" data-read-aloud="bedtime-text-6">Read aloud <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <p class="bedtime-status" id="bedtime-status" role="status" aria-live="polite"></p>
+      <p class="bedtime-note">Read-aloud uses your browser's speech voice when available. Songs are provided as original lyrics; sing them gently in a tune you already know. Keep your baby in a safe sleep space and follow your care professional's guidance.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a><p>Made with care for learning and everyday reassurance.</p><p class="footer-disclaimer">Educational information only. For medical advice, contact your child's healthcare professional.</p></div></footer>
+</body>
+</html>

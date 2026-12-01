@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One private dashboard for a baby profile, daily care logs, immunization reminders and clinician-entered growth percentiles.">
+  <title>Growth &amp; Care Trackers | Little Steps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="BABYCARE.HTML">Home</a><a href="milestones.html">Milestones</a><a class="active" aria-current="page" href="growth.html">Growth &amp; care trackers</a><a href="bedtime.html">Bedtime</a><a href="checklists.html">Care checklists</a><a href="feeding-sleep.html">Feeding &amp; sleep</a><a href="contact.html">Ask a question</a>
+    </nav>
+  </div></header>
+  <main id="main" class="page-main growth-page tracker-page">
+    <section class="page-hero page-hero-sage">
+      <p class="eyebrow">A thoughtful record, made together</p>
+      <h1>One little dashboard for their care.</h1>
+      <p>Keep a private profile, log daily care, organize clinician-provided immunization dates and review growth percentiles shared by your care team.</p>
+      <div class="page-hero-decoration" aria-hidden="true">✧</div>
+    </section>
+
+    <section class="content-section growth-content" aria-labelledby="profile-title">
+      <div class="growth-section-heading">
+        <div><p class="eyebrow">01 / Profile</p><h2 id="profile-title">Start with the basics</h2></div>
+        <span class="local-badge"><span aria-hidden="true">●</span> Saved on this device</span>
+      </div>
+      <div class="growth-card setup-card">
+        <div class="setup-intro" id="setup-intro">
+          <div><h3>A gentle setup, one step at a time</h3><p>Your entries stay in this browser. You can update or clear them whenever you need.</p></div>
+          <span class="setup-illustration" aria-hidden="true">♡</span>
+        </div>
+        <form id="profile-wizard" novalidate>
+          <div class="wizard-progress" aria-label="Profile setup progress">
+            <span class="wizard-step is-current" data-step-indicator="1"><span>1</span> Caregiver</span>
+            <span class="wizard-connector"></span>
+            <span class="wizard-step" data-step-indicator="2"><span>2</span> Child</span>
+            <span class="wizard-connector"></span>
+            <span class="wizard-step" data-step-indicator="3"><span>3</span> Review</span>
+          </div>
+          <fieldset class="wizard-panel" data-wizard-step="1">
+            <legend>Who is keeping this record?</legend>
+            <div class="growth-form-grid">
+              <div class="growth-field"><label for="caregiver-name">Caregiver name</label><input id="caregiver-name" name="caregiverName" type="text" autocomplete="name" maxlength="60" required placeholder="Your name"><small class="growth-error" data-error-for="caregiver-name"></small></div>
+              <div class="growth-field"><label for="caregiver-role">Relationship to child</label><select id="caregiver-role" name="caregiverRole" required><option value="">Choose one</option><option>Parent</option><option>Guardian</option><option>Caregiver</option><option>Other</option></select><small class="growth-error" data-error-for="caregiver-role"></small></div>
+            </div>
+          </fieldset>
+          <fieldset class="wizard-panel" data-wizard-step="2" hidden>
+            <legend>Tell us about your little one</legend>
+            <div class="growth-form-grid">
+              <div class="growth-field"><label for="child-name">Child's name or nickname</label><input id="child-name" name="childName" type="text" maxlength="40" required placeholder="A name to use in this tracker"><small class="growth-error" data-error-for="child-name"></small></div>
+              <div class="growth-field"><label for="child-dob">Date of birth</label><input id="child-dob" name="dateOfBirth" type="date" required><small class="growth-error" data-error-for="child-dob"></small></div>
+            </div>
+            <p class="growth-helper">The birth date is used only to label measurement ages. This tracker does not calculate medical percentiles.</p>
+          </fieldset>
+          <fieldset class="wizard-panel" data-wizard-step="3" hidden>
+            <legend>Check your profile</legend>
+            <dl class="profile-review"><div><dt>Caregiver</dt><dd id="review-caregiver">—</dd></div><div><dt>Relationship</dt><dd id="review-role">—</dd></div><div><dt>Child</dt><dd id="review-child">—</dd></div><div><dt>Date of birth</dt><dd id="review-dob">—</dd></div></dl>
+            <p class="growth-helper">Continue to save this profile in this browser's local storage.</p>
+          </fieldset>
+          <div class="wizard-actions">
+            <button class="button button-quiet" id="wizard-back" type="button" hidden>Back</button>
+            <span class="wizard-status" id="wizard-status" role="status" aria-live="polite"></span>
+            <button class="button button-primary" id="wizard-next" type="button">Continue <span aria-hidden="true">→</span></button>
+            <button class="button button-primary" id="wizard-save" type="submit" hidden>Save profile <span aria-hidden="true">✓</span></button>
+          </div>
+        </form>
+        <div class="saved-profile" id="saved-profile" hidden>
+          <div><p class="eyebrow">Profile ready</p><h3 id="saved-profile-title"></h3><p id="saved-profile-detail"></p></div>
+          <button class="button button-quiet" id="edit-profile" type="button">Edit profile</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section growth-content" aria-labelledby="immunization-title">
+      <div class="growth-section-heading">
+        <div><p class="eyebrow">02 / Immunizations</p><h2 id="immunization-title">A schedule that follows your care team</h2></div>
+        <span class="section-icon icon-lilac" aria-hidden="true">✧</span>
+      </div>
+      <p class="growth-section-intro">Add the vaccine name and dates recommended by your child's healthcare professional or local public-health service. No standard schedule is assumed here.</p>
+      <div class="immunization-layout">
+        <form class="growth-card immunization-form" id="immunization-form" novalidate>
+          <h3>Add an immunization</h3>
+          <div class="growth-field"><label for="vaccine-name">Vaccine or visit</label><input id="vaccine-name" name="vaccineName" type="text" maxlength="80" required placeholder="Enter the name provided by your care team"><small class="growth-error" data-error-for="vaccine-name"></small></div>
+          <div class="growth-form-grid">
+            <div class="growth-field"><label for="vaccine-date">Scheduled date</label><input id="vaccine-date" name="vaccineDate" type="date" required><small class="growth-error" data-error-for="vaccine-date"></small></div>
+            <div class="growth-field"><label for="vaccine-status">Status</label><select id="vaccine-status" name="vaccineStatus"><option value="planned">Planned</option><option value="completed">Completed</option></select></div>
+          </div>
+          <div class="growth-field"><label for="vaccine-note">Note <span>(optional)</span></label><textarea id="vaccine-note" name="vaccineNote" rows="2" maxlength="160" placeholder="Clinic or follow-up note"></textarea></div>
+          <button class="button button-primary" type="submit">Add to schedule <span aria-hidden="true">+</span></button>
+          <p class="growth-status" id="immunization-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="growth-card schedule-card">
+          <div class="schedule-heading"><div><h3>Upcoming &amp; recorded</h3><p id="schedule-summary">Your saved entries will appear here.</p></div><span class="schedule-count" id="schedule-count">0</span></div>
+          <ul class="schedule-list" id="schedule-list" aria-live="polite"></ul>
+          <p class="empty-state" id="schedule-empty">No entries yet. Add dates from your care team to start a personal record.</p>
+        </div>
+      </div>
+      <p class="medical-note"><span aria-hidden="true">i</span> This is a personal reminder, not a medical schedule. Confirm vaccine timing, eligibility and missed-dose guidance with a qualified healthcare professional or your local immunization authority.</p>
+    </section>
+
+    <section class="content-section growth-content tracker-content" id="care-tracker-title" aria-labelledby="daily-care-title">
+      <div class="tracker-heading">
+        <div><p class="eyebrow">03 / Daily care</p><h2 id="daily-care-title">Care, at your own pace.</h2><p>Feeds, sleep, diaper changes, pumping and medicine notes stay in this browser.</p></div>
+        <label class="tracker-date-filter" for="tracker-date-filter">Day
+          <input id="tracker-date-filter" type="date">
+        </label>
+      </div>
+      <div class="tracker-summary" aria-label="Daily tracker totals">
+        <button class="tracker-summary-card tracker-summary-feed" type="button" data-tracker-filter="feeding" aria-pressed="false"><span>Feeds</span><strong id="summary-feeding">0</strong><small>today</small></button>
+        <button class="tracker-summary-card tracker-summary-sleep" type="button" data-tracker-filter="sleep" aria-pressed="false"><span>Sleep</span><strong id="summary-sleep">0</strong><small>sessions</small></button>
+        <button class="tracker-summary-card tracker-summary-diaper" type="button" data-tracker-filter="diaper" aria-pressed="false"><span>Diapers</span><strong id="summary-diaper">0</strong><small>today</small></button>
+        <button class="tracker-summary-card tracker-summary-pump" type="button" data-tracker-filter="pumping" aria-pressed="false"><span>Pumping</span><strong id="summary-pumping">0</strong><small>sessions</small></button>
+        <button class="tracker-summary-card tracker-summary-medicine" type="button" data-tracker-filter="medicine" aria-pressed="false"><span>Medicine</span><strong id="summary-medicine">0</strong><small>notes</small></button>
+      </div>
+      <div class="tracker-layout">
+        <form class="growth-card tracker-form" id="care-tracker-form" novalidate>
+          <div class="tracker-form-heading"><p class="eyebrow">Add an entry</p><h3>What would you like to log?</h3></div>
+          <div class="tracker-field">
+            <label for="tracker-kind">Tracker</label>
+            <select id="tracker-kind" name="kind">
+              <option value="feeding">Feeding</option><option value="sleep">Sleep</option><option value="diaper">Diaper change</option><option value="pumping">Pumping</option><option value="medicine">Medicine</option>
+            </select>
+          </div>
+          <fieldset class="tracker-fields" data-tracker-fields="feeding">
+            <legend>Feeding details</legend>
+            <div class="tracker-field"><label for="feed-type">Feed type</label><select id="feed-type"><option>Breastfeeding</option><option>Bottle</option><option>Solids</option><option>Other</option></select></div>
+            <div class="tracker-field-grid">
+              <div class="tracker-field"><label for="feed-time">Time</label><input id="feed-time" type="datetime-local" required></div>
+              <div class="tracker-field"><label for="feed-duration">Duration <span>(optional, min)</span></label><input id="feed-duration" type="number" min="1" max="600" step="1" placeholder="Minutes"></div>
+            </div>
+            <div class="tracker-field-grid">
+              <div class="tracker-field"><label for="feed-amount">Amount <span>(optional)</span></label><input id="feed-amount" type="number" min="0.1" max="5000" step="0.1" placeholder="Amount"></div>
+              <div class="tracker-field"><label for="feed-unit">Unit</label><select id="feed-unit"><option value="mL">mL</option><option value="oz">oz</option><option value="g">g</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="tracker-fields" data-tracker-fields="sleep" hidden>
+            <legend>Sleep details</legend>
+            <div class="tracker-field-grid">
+              <div class="tracker-field"><label for="sleep-start">Started</label><input id="sleep-start" type="datetime-local" required></div>
+              <div class="tracker-field"><label for="sleep-end">Woke</label><input id="sleep-end" type="datetime-local" required></div>
+            </div>
+            <p class="tracker-helper">A sleep session is saved once both start and wake times are entered.</p>
+          </fieldset>
+          <fieldset class="tracker-fields" data-tracker-fields="diaper" hidden>
+            <legend>Diaper details</legend>
+            <div class="tracker-field"><label for="diaper-time">Time</label><input id="diaper-time" type="datetime-local" required></div>
+            <div class="tracker-field"><label for="diaper-type">Change</label><select id="diaper-type"><option>Wet</option><option>Dirty</option><option>Wet and dirty</option><option>Other</option></select></div>
+          </fieldset>
+          <fieldset class="tracker-fields" data-tracker-fields="pumping" hidden>
+            <legend>Pumping details</legend>
+            <div class="tracker-field"><label for="pump-time">Time</label><input id="pump-time" type="datetime-local" required></div>
+            <div class="tracker-field-grid">
+              <div class="tracker-field"><label for="pump-amount">Amount <span>(optional)</span></label><input id="pump-amount" type="number" min="0.1" max="5000" step="0.1" placeholder="Amount"></div>
+              <div class="tracker-field"><label for="pump-unit">Unit</label><select id="pump-unit"><option value="mL">mL</option><option value="oz">oz</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="tracker-fields" data-tracker-fields="medicine" hidden>
+            <legend>Medicine record</legend>
+            <div class="tracker-field"><label for="medicine-name">Medicine name</label><input id="medicine-name" type="text" maxlength="80" placeholder="As written on the care instructions"></div>
+            <div class="tracker-field-grid">
+              <div class="tracker-field"><label for="medicine-time">Time given</label><input id="medicine-time" type="datetime-local" required></div>
+              <div class="tracker-field"><label for="medicine-amount">Amount recorded <span>(optional)</span></label><input id="medicine-amount" type="text" maxlength="60" placeholder="Record as directed"></div>
+            </div>
+            <p class="tracker-helper">Use this only to record medicine given according to instructions from your child's healthcare professional. This tool does not suggest medicines or doses.</p>
+          </fieldset>
+          <div class="tracker-field"><label for="tracker-note">Note <span>(optional)</span></label><textarea id="tracker-note" rows="2" maxlength="180" placeholder="Add a short note"></textarea></div>
+          <button class="button button-primary" type="submit">Save entry <span aria-hidden="true">+</span></button>
+          <p class="tracker-status" id="tracker-status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="growth-card tracker-history" aria-labelledby="tracker-history-title">
+          <div class="tracker-history-heading">
+            <div><p class="eyebrow">Saved on this device</p><h3 id="tracker-history-title">Daily care log</h3></div>
+            <label for="tracker-kind-filter" class="tracker-kind-filter">Show
+              <select id="tracker-kind-filter"><option value="all">Everything</option><option value="feeding">Feeds</option><option value="sleep">Sleep</option><option value="diaper">Diapers</option><option value="pumping">Pumping</option><option value="medicine">Medicine</option></select>
+            </label>
+          </div>
+          <p class="tracker-history-count" id="tracker-history-count">0 entries for this day</p>
+          <ol class="tracker-log-list" id="tracker-log-list" aria-live="polite"></ol>
+          <p class="tracker-empty" id="tracker-empty">Your entries will appear here. Add the first one whenever you're ready.</p>
+        </section>
+      </div>
+      <p class="tracker-privacy"><span aria-hidden="true">i</span> These are personal notes, not medical advice or a substitute for care. Logs are stored in browser local storage on this device; avoid saving private health details on shared devices.</p>
+    </section>
+
+    <section class="content-section growth-content" aria-labelledby="growth-chart-title">
+      <div class="growth-section-heading">
+        <div><p class="eyebrow">04 / Growth dashboard</p><h2 id="growth-chart-title">Notice the trend over time</h2></div>
+        <span class="section-icon icon-peach" aria-hidden="true">↗</span>
+      </div>
+      <p class="growth-section-intro">Record measurements and the percentile supplied by your care team. The chart plots your entered percentile values; it does not calculate or interpret them.</p>
+      <div class="growth-dashboard">
+        <form class="growth-card measurement-form" id="measurement-form" novalidate>
+          <h3>Log a visit measurement</h3>
+          <div class="growth-form-grid">
+            <div class="growth-field"><label for="measurement-date">Measurement date</label><input id="measurement-date" name="measurementDate" type="date" required><small class="growth-error" data-error-for="measurement-date"></small></div>
+            <div class="growth-field"><label for="measurement-type">Measurement</label><select id="measurement-type" name="measurementType"><option value="weight">Weight (kg)</option><option value="length">Length (cm)</option><option value="head">Head circumference (cm)</option></select></div>
+          </div>
+          <div class="growth-form-grid">
+            <div class="growth-field"><label for="measurement-value">Recorded value</label><input id="measurement-value" name="measurementValue" type="number" min="0.01" max="300" step="0.01" required placeholder="e.g. 6.4"><small class="growth-error" data-error-for="measurement-value"></small></div>
+            <div class="growth-field"><label for="measurement-percentile">Clinician-provided percentile</label><div class="percentile-input"><input id="measurement-percentile" name="measurementPercentile" type="number" min="1" max="99" step="0.1" required placeholder="e.g. 50"><span>th</span></div><small class="growth-error" data-error-for="measurement-percentile"></small></div>
+          </div>
+          <button class="button button-primary" type="submit">Save measurement <span aria-hidden="true">+</span></button>
+          <p class="growth-status" id="measurement-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="growth-card chart-card">
+          <div class="chart-heading">
+            <div><p class="eyebrow">Percentile history</p><h3 id="chart-child-name">Your child</h3></div>
+            <label class="chart-filter-label" for="chart-metric">View <select id="chart-metric"><option value="weight">Weight</option><option value="length">Length</option><option value="head">Head circumference</option></select></label>
+          </div>
+          <div class="chart-legend"><span><i class="legend-line" aria-hidden="true"></i>Entered percentile</span><span><i class="legend-band" aria-hidden="true"></i>Percentile reference labels</span></div>
+          <div class="chart-frame"><canvas id="percentile-chart" role="img" aria-label="Growth percentile chart. Percentile values are entered by the caregiver from a healthcare professional's record."></canvas><p class="chart-empty" id="chart-empty">Add a measurement with its clinician-provided percentile to see the trend.</p></div>
+          <p class="chart-caption">Percentile entries are not assessed or verified by this tool. Review growth patterns with your child's healthcare professional.</p>
+        </div>
+      </div>
+      <div class="growth-card measurement-history">
+        <div class="history-heading"><div><h3>Measurement history</h3><p>Your locally saved entries, newest first.</p></div><span id="measurement-count">0 entries</span></div>
+        <div class="history-table-wrap"><table class="history-table"><caption class="visually-hidden">Saved growth measurements</caption><thead><tr><th scope="col">Date</th><th scope="col">Age</th><th scope="col">Measurement</th><th scope="col">Value</th><th scope="col">Percentile</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="measurement-list"></tbody></table></div>
+        <p class="empty-state" id="measurement-empty">No measurements saved yet.</p>
+      </div>
+      <p class="privacy-note">Profile details, immunization reminders and measurements are saved only in this browser's local storage. Do not use shared devices for private information. Clearing browser data removes these records.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="BABYCARE.HTML"><span class="brand-mark" aria-hidden="true">✿</span><span>little steps<span class="brand-subtitle">A baby care guide</span></span></a><p>Made with care for learning and everyday reassurance.</p><p class="footer-disclaimer">Educational information only. For medical advice, contact your child's healthcare professional.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<milestoneGuide title="Baby developmental milestones">
+  <ageRange label="0-3 months">
+    <milestone area="social">Looks at faces and begins to respond to familiar voices.</milestone>
+    <milestone area="communication">Makes sounds besides crying and reacts to loud sounds.</milestone>
+    <support>Talk face-to-face, sing softly, and offer supervised tummy time while baby is awake.</support>
+  </ageRange>
+  <ageRange label="4-6 months">
+    <milestone area="movement">Reaches for nearby objects and may roll from tummy to back.</milestone>
+    <milestone area="social">Responds to familiar voices and may enjoy looking at themselves.</milestone>
+    <support>Offer safe objects to explore and take turns making sounds during play.</support>
+  </ageRange>
+  <ageRange label="7-9 months">
+    <milestone area="movement">Sits with less support and may move objects between hands.</milestone>
+    <milestone area="communication">Babbles repeated sounds and looks for a dropped object.</milestone>
+    <support>Play peekaboo, name familiar things, and keep small objects out of reach.</support>
+  </ageRange>
+  <ageRange label="10-12 months">
+    <milestone area="communication">Uses gestures such as waving and may respond to their name.</milestone>
+    <milestone area="movement">May pull to stand while holding a stable surface.</milestone>
+    <support>Read simple picture books, make a safe floor space, and keep choking hazards away.</support>
+  </ageRange>
+</milestoneGuide>
