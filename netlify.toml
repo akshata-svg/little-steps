@@ -1,0 +1,25 @@
+# Little Steps is a plain static site (HTML, CSS and vanilla JS) with no
+# framework, package manager or build step. The files are published as-is
+# from the repository root.
+[build]
+  publish = "."
+  command = ""
+
+# The home page is BABYCARE.HTML and there is no index.html, so serve it at
+# the site root without changing the visible URL.
+[[redirects]]
+  from = "/"
+  to = "/BABYCARE.HTML"
+  status = 200
+
+# The upper-case .HTML extension is unusual. Set the content type explicitly
+# so browsers render the page instead of showing it as text or downloading it.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Type = "text/html; charset=utf-8"
+
+[[headers]]
+  for = "/BABYCARE.HTML"
+  [headers.values]
+    Content-Type = "text/html; charset=utf-8"
